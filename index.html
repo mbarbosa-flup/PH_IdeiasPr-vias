@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bagagem Conceptual — Atravessar Fronteiras</title>
+
+<style>
+:root{
+  --bg:#050816;
+  --panel:#0f172a;
+  --panel2:#111827;
+  --text:#f8fafc;
+  --muted:#cbd5e1;
+  --blue:#7dd3fc;
+  --gold:#fbbf24;
+  --green:#86efac;
+  --red:#fb7185;
+  --purple:#c4b5fd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(125,211,252,.18), transparent 32%),
+    linear-gradient(180deg,#07111f,#020617 70%);
+  color:var(--text);
+  overflow:hidden;
+}
+
+.app{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:90px 90px;
+  opacity:.25;
+}
+
+.globe-wrap{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:min(56vw,560px);
+  height:min(56vw,560px);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  opacity:.95;
+}
+
+.globe{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 18%),
+    radial-gradient(circle at 50% 50%, rgba(125,211,252,.2), transparent 48%),
+    linear-gradient(120deg,#0f766e,#075985 45%,#172554);
+  box-shadow:
+    inset -35px -25px 60px rgba(0,0,0,.5),
+    inset 25px 20px 45px rgba(255,255,255,.08),
+    0 0 70px rgba(125,211,252,.25);
+  animation:globePulse 6s ease-in-out infinite alternate;
+}
+
+.globe::before{
+  content:"";
+  position:absolute;
+  inset:-10%;
+  border-radius:50%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,transparent 1px 46px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.10) 0 1px,transparent 1px 46px);
+  transform:rotate(-12deg);
+  opacity:.5;
+}
+
+.globe::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:
+    radial-gradient(ellipse at 34% 38%, rgba(20,83,45,.8) 0 13%, transparent 14%),
+    radial-gradient(ellipse at 60% 54%, rgba(22,101,52,.75) 0 11%, transparent 12%),
+    radial-gradient(ellipse at 48% 67%, rgba(132,204,22,.55) 0 8%, transparent 9%),
+    radial-gradient(ellipse at 68% 30%, rgba(20,83,45,.6) 0 7%, transparent 8%);
+  mix-blend-mode:screen;
+  opacity:.55;
+  animation:landMove 16s linear infinite;
+}
+
+@keyframes globePulse{
+  from{transform:scale(.98);}
+  to{transform:scale(1.03);}
+}
+
+@keyframes landMove{
+  from{transform:translateX(-5%) rotate(0deg);}
+  to{transform:translateX(5%) rotate(8deg);}
+}
+
+.orbit{
+  position:absolute;
+  inset:-10%;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.13);
+  animation:spin 22s linear infinite;
+}
+
+.orbit.two{
+  inset:-20%;
+  animation-duration:34s;
+  transform:rotate(60deg);
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  place-items:center;
+  padding:clamp(24px,4vw,60px);
+  text-align:center;
+  z-index:5;
+}
+
+.screen.active{
+  display:grid;
+}
+
+.content{
+  width:min(1180px,94vw);
+  margin:auto;
+}
+
+.kicker{
+  text-transform:uppercase;
+  letter-spacing:.34em;
+  color:var(--blue);
+  font-weight:800;
+  font-size:.8rem;
+  margin-bottom:18px;
+}
+
+h1{
+  font-size:clamp(3rem,9vw,8rem);
+  line-height:.9;
+  letter-spacing:-.06em;
+  margin-bottom:28px;
+}
+
+h2{
+  font-size:clamp(2rem,5vw,4.7rem);
+  line-height:1;
+  letter-spacing:-.04em;
+  margin-bottom:24px;
+}
+
+.lead{
+  max-width:900px;
+  margin:0 auto 34px;
+  color:#dbeafe;
+  font-size:clamp(1.25rem,2.2vw,2rem);
+  line-height:1.35;
+}
+
+.small{
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.55;
+}
+
+.input-zone{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+input{
+  width:min(520px,82vw);
+  border:none;
+  outline:none;
+  border-radius:999px;
+  padding:18px 24px;
+  font-size:1.1rem;
+  background:#fff;
+  color:#0f172a;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:17px 26px;
+  font-weight:900;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  transform:translateY(-2px) scale(1.02);
+}
+
+.primary{
+  background:var(--gold);
+  color:#111827;
+}
+
+.secondary{
+  background:#fff;
+  color:#111827;
+}
+
+.ghost{
+  background:rgba(255,255,255,.09);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+.nav{
+  position:absolute;
+  right:28px;
+  bottom:24px;
+  z-index:10;
+  display:flex;
+  gap:12px;
+}
+
+.cloud{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+}
+
+.word{
+  position:absolute;
+  font-weight:900;
+  text-shadow:0 8px 30px rgba(0,0,0,.55);
+  animation:floatWord 18s linear forwards;
+  opacity:.95;
+}
+
+@keyframes floatWord{
+  from{transform:translateY(60px) scale(.8); opacity:0;}
+  10%{opacity:1;}
+  85%{opacity:1;}
+  to{transform:translateY(-120px) scale(1.05); opacity:0;}
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+  margin-top:28px;
+}
+
+.card{
+  background:rgba(15,23,42,.78);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:28px;
+  padding:24px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 18px 50px rgba(0,0,0,.28);
+}
+
+.card h3{
+  font-size:1.35rem;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+
+.card p{
+  color:#e2e8f0;
+  line-height:1.55;
+  font-size:1rem;
+}
+
+.choice-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(240px,1fr));
+  gap:18px;
+  margin-top:30px;
+}
+
+.choice{
+  min-height:150px;
+  text-align:left;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:28px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.choice strong{
+  color:var(--blue);
+  font-size:.85rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.choice span{
+  font-size:1.35rem;
+  line-height:1.25;
+  margin-top:12px;
+}
+
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+  margin-top:34px;
+}
+
+.side{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:34px;
+  padding:34px;
+}
+
+.side .label{
+  color:var(--muted);
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  font-size:.82rem;
+  margin-bottom:16px;
+}
+
+.side .term{
+  font-size:clamp(2rem,4vw,4.2rem);
+  font-weight:1000;
+  color:var(--gold);
+  letter-spacing:-.04em;
+  margin-bottom:10px;
+}
+
+.routes{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin:28px auto 0;
+  max-width:900px;
+}
+
+.route{
+  background:rgba(125,211,252,.1);
+  border:1px solid rgba(125,211,252,.25);
+  border-radius:999px;
+  padding:12px 18px;
+  color:#e0f2fe;
+  font-weight:800;
+}
+
+.quiz-box{
+  width:min(940px,94vw);
+  background:rgba(15,23,42,.82);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:36px;
+  padding:clamp(24px,4vw,46px);
+  box-shadow:0 24px 70px rgba(0,0,0,.35);
+}
+
+.answers{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(180px,1fr));
+  gap:14px;
+  margin-top:26px;
+}
+
+.answer{
+  background:#fff;
+  color:#111827;
+  border-radius:22px;
+  padding:18px;
+}
+
+.feedback{
+  min-height:42px;
+  margin-top:20px;
+  font-size:1.15rem;
+  font-weight:800;
+}
+
+.correct{color:var(--green);}
+.wrong{color:var(--red);}
+
+.progress{
+  margin-top:18px;
+  color:var(--muted);
+  font-weight:800;
+}
+
+.table{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:28px;
+}
+
+.definition{
+  text-align:left;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:24px;
+  padding:22px;
+}
+
+.definition h3{
+  color:var(--gold);
+  font-size:1.25rem;
+  margin-bottom:10px;
+}
+
+.definition p{
+  color:#e2e8f0;
+  line-height:1.5;
+}
+
+.sources{
+  text-align:left;
+  max-width:1000px;
+  margin:30px auto 0;
+  color:#dbeafe;
+  line-height:1.55;
+  font-size:.95rem;
+}
+
+.sources h3{
+  color:var(--gold);
+  margin:18px 0 8px;
+}
+
+.sources a{
+  color:#93c5fd;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.fade-message{
+  animation:fadeIn .8s ease both;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(12px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:900px){
+  .choice-grid,.split,.answers,.table{
+    grid-template-columns:1fr;
+  }
+
+  .globe-wrap{
+    width:78vw;
+    height:78vw;
+    opacity:.6;
+  }
+
+  .nav{
+    right:14px;
+    bottom:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="stars"></div>
+
+  <div class="globe-wrap" aria-hidden="true">
+    <div class="orbit"></div>
+    <div class="orbit two"></div>
+    <div class="globe"></div>
+  </div>
+
+  <div class="cloud" id="cloud"></div>
+
+  <!-- ECRÃ 1 -->
+  <section class="screen active" id="screen-0">
+    <div class="content">
+      <div class="kicker">Bagagem conceptual</div>
+      <h1>MIGRAÇÃO</h1>
+      <p class="lead">Quando ouves esta palavra… no que pensas?</p>
+      <p class="small">Escreve uma palavra ou uma ideia. Não há respostas certas nesta fase.</p>
+      <div class="input-zone">
+        <input id="ideaInput" placeholder="Ex.: trabalho, guerra, família, fronteira…" autocomplete="off" />
+        <button class="primary" onclick="addIdea()">Lançar no globo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECRÃ 2 -->
+  <section class="screen" id="screen-1">
+    <div class="content fade-message">
+      <div class="kicker">Mudança de perspetiva</div>
+      <h2>Até agora observaste as migrações.</h2>
+      <p class="lead">Agora vais atravessá-las.</p>
+    </div>
+  </section>
+
+  <!-- ECRÃ 3 -->
+  <section class="screen" id="screen-2">
+    <div class="content">
+      <div class="kicker">Tens de decidir</div>
+      <h2>E se fosses tu?</h2>
+      <p class="lead">Escolhe uma situação. O importante é perceber o que muda quando atravessas uma fronteira.</p>
+
+      <div class="choice-grid">
+        <button class="choice" onclick="chooseScenario('O teu país entrou em guerra.')">
+          <strong>Situação A</strong>
+          <span>O teu país entrou em guerra.</span>
+        </button>
+        <button class="choice" onclick="chooseScenario('Não consegues encontrar trabalho.')">
+          <strong>Situação B</strong>
+          <span>Não consegues encontrar trabalho.</span>
+        </button>
+        <button class="choice" onclick="chooseScenario('A tua família vive noutro país.')">
+          <strong>Situação C</strong>
+          <span>A tua família vive noutro país.</span>
+        </button>
+        <button class="choice" onclick="chooseScenario('Foste perseguido pelas tuas ideias políticas.')">
+          <strong>Situação D</strong>
+          <span>Foste perseguido pelas tuas ideias políticas.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECRÃ 4 -->
+  <section class="screen" id="screen-3">
+    <div class="content">
+      <div class="kicker">A fronteira muda o ponto de vista</div>
+      <h2>Mas afinal… quem és tu?</h2>
+      <p class="lead" id="scenarioText">Partiste.</p>
+
+      <div class="split">
+        <div class="side">
+          <div class="label">Para o território que deixaste</div>
+          <div class="term">EMIGRANTE</div>
+          <p class="small">És visto a partir da saída: saíste do teu território de origem.</p>
+        </div>
+        <div class="side">
+          <div class="label">Para o território que te recebe</div>
+          <div class="term">IMIGRANTE</div>
+          <p class="small">És visto a partir da chegada: entraste num território de acolhimento.</p>
+        </div>
+      </div>
+
+      <p class="lead" style="margin-top:32px;color:#fef3c7;">A mesma pessoa muda de definição conforme o lado da fronteira.</p>
+    </div>
+  </section>
+
+  <!-- ECRÃ 5 -->
+  <section class="screen" id="screen-4">
+    <div class="content">
+      <div class="kicker">Descoberta histórica</div>
+      <h2>As migrações não pertencem apenas ao presente.</h2>
+      <p class="lead">Ao longo da História, pessoas deslocaram-se por guerra, trabalho, perseguição, família, comércio, sobrevivência ou esperança.</p>
+      <div class="routes">
+        <div class="route">Egipto Antigo</div>
+        <div class="route">Grécia</div>
+        <div class="route">China</div>
+        <div class="route">Estados Unidos</div>
+        <div class="route">França</div>
+        <div class="route">Portugal atual</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECRÃ 6 -->
+  <section class="screen" id="screen-5">
+    <div class="quiz-box">
+      <div class="kicker">Passagem de fronteira</div>
+      <h2 id="quizTitle">Consegues atravessar?</h2>
+      <p class="lead" id="quizQuestion">Pergunta</p>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </section>
+
+  <!-- ECRÃ 7 -->
+  <section class="screen" id="screen-6">
+    <div class="content">
+      <div class="kicker">Quadro-síntese</div>
+      <h2>Conceitos fundamentais</h2>
+      <p class="lead">Regista no caderno diário. Estes conceitos vão acompanhar toda a sequência de aulas.</p>
+
+      <div class="table">
+        <div class="definition">
+          <h3>Migração</h3>
+          <p>Movimento de pessoas entre territórios, de forma temporária ou permanente, dentro do mesmo país ou entre países.</p>
+        </div>
+        <div class="definition">
+          <h3>Emigração</h3>
+          <p>Saída de pessoas do território de origem. O conceito é observado a partir do lugar de partida.</p>
+        </div>
+        <div class="definition">
+          <h3>Imigração</h3>
+          <p>Entrada de pessoas num território de acolhimento. O conceito é observado a partir do lugar de chegada.</p>
+        </div>
+        <div class="definition">
+          <h3>Fluxos migratórios</h3>
+          <p>Movimentos de população entre espaços geográficos, variáveis no tempo, na direção, na intensidade e nas causas.</p>
+        </div>
+        <div class="definition">
+          <h3>País emigrante</h3>
+          <p>Território marcado pela saída significativa de população num determinado período histórico.</p>
+        </div>
+        <div class="definition">
+          <h3>País imigrante</h3>
+          <p>Território marcado pela entrada significativa de população migrante num determinado período histórico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECRÃ 8 -->
+  <section class="screen" id="screen-7">
+    <div class="content">
+      <div class="kicker">Para fechar</div>
+      <h2>As migrações não são exceções da História.</h2>
+      <p class="lead">Fazem parte da História humana.</p>
+      <p class="lead" style="color:#fef3c7;">A questão histórica é perceber como cada sociedade olha para quem chega, parte ou atravessa fronteiras.</p>
+
+      <div class="sources">
+        <h3>Fontes conceptuais e científicas</h3>
+        <p>Organização Internacional para as Migrações. <em>Glossary on Migration</em>. International Migration Law, n.º 34. Genebra: IOM, 2019.</p>
+        <p>UNHCR — Alto Comissariado das Nações Unidas para os Refugiados. Recursos conceptuais sobre refugiados, requerentes de asilo e deslocações forçadas.</p>
+        <p>CASTLES, Stephen; DE HAAS, Hein; MILLER, Mark J. <em>The Age of Migration: International Population Movements in the Modern World</em>. 6.ª ed. London: Bloomsbury Academic, 2020.</p>
+        <p>SERRÃO, Joel, dir. <em>Dicionário de História de Portugal</em>. Porto: Livraria Figueirinhas, 1963-1971.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nav">
+    <button class="ghost" onclick="prevScreen()">← Voltar</button>
+    <button class="secondary" onclick="nextScreen()">Avançar →</button>
+  </div>
+</div>
+
+<script>
+const screens = Array.from(document.querySelectorAll('.screen'));
+let currentScreen = 0;
+let quizIndex = 0;
+let score = 0;
+
+const ideaColors = ['#7dd3fc','#fbbf24','#ffffff','#86efac','#c4b5fd','#fb7185'];
+
+const quiz = [
+  {
+    q:'Um português que sai para França nos anos 1960 é, para Portugal…',
+    a:['emigrante','turista','visitante','imigrante'],
+    correct:0,
+    explain:'Exato: para o território de partida, essa pessoa é emigrante.'
+  },
+  {
+    q:'Em França, essa mesma pessoa passa a ser…',
+    a:['emigrante','imigrante','viajante','apenas estrangeiro'],
+    correct:1,
+    explain:'Certo: para o território de chegada, essa pessoa é imigrante.'
+  },
+  {
+    q:'Portugal pode ser, em diferentes momentos históricos…',
+    a:['apenas país emigrante','apenas país imigrante','país emigrante e país imigrante','nenhuma das opções'],
+    correct:2,
+    explain:'Muito bem: depende do período histórico e dos fluxos observados.'
+  },
+  {
+    q:'Os fluxos migratórios mudam ao longo da História?',
+    a:['Sim','Não','Só mudam na atualidade','Só mudam na Europa'],
+    correct:0,
+    explain:'Correto: variam no tempo, na direção, na intensidade e nas causas.'
+  }
+];
+
+function showScreen(index){
+  screens.forEach(s => s.classList.remove('active'));
+  currentScreen = Math.max(0, Math.min(index, screens.length - 1));
+  screens[currentScreen].classList.add('active');
+
+  if(currentScreen === 5){
+    quizIndex = 0;
+    score = 0;
+    renderQuiz();
+  }
+}
+
+function nextScreen(){
+  showScreen(currentScreen + 1);
+}
+
+function prevScreen(){
+  showScreen(currentScreen - 1);
+}
+
+function addIdea(){
+  const input = document.getElementById('ideaInput');
+  const value = input.value.trim();
+  if(!value) return;
+
+  const word = document.createElement('div');
+  word.className = 'word';
+  word.textContent = value;
+  word.style.left = (8 + Math.random()*78) + '%';
+  word.style.top = (12 + Math.random()*68) + '%';
+  word.style.fontSize = (1.1 + Math.random()*2.1) + 'rem';
+  word.style.color = ideaColors[Math.floor(Math.random()*ideaColors.length)];
+
+  document.getElementById('cloud').appendChild(word);
+  setTimeout(() => word.remove(), 18000);
+  input.value = '';
+  input.focus();
+}
+
+function chooseScenario(text){
+  document.getElementById('scenarioText').textContent = text + ' Decidiste partir.';
+  showScreen(3);
+}
+
+function renderQuiz(){
+  const item = quiz[quizIndex];
+  document.getElementById('quizQuestion').textContent = item.q;
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('progress').textContent = `Pergunta ${quizIndex + 1} de ${quiz.length}`;
+
+  const answers = document.getElementById('answers');
+  answers.innerHTML = '';
+
+  item.a.forEach((text, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer';
+    btn.textContent = text;
+    btn.onclick = () => checkAnswer(idx);
+    answers.appendChild(btn);
+  });
+}
+
+function checkAnswer(idx){
+  const item = quiz[quizIndex];
+  const feedback = document.getElementById('feedback');
+
+  if(idx === item.correct){
+    score++;
+    feedback.textContent = '✓ ' + item.explain;
+    feedback.className = 'feedback correct';
+  }else{
+    feedback.textContent = '✕ Repara no ponto de vista: saída ou chegada?';
+    feedback.className = 'feedback wrong';
+  }
+
+  const buttons = document.querySelectorAll('.answer');
+  buttons.forEach(b => b.disabled = true);
+
+  setTimeout(() => {
+    quizIndex++;
+    if(quizIndex < quiz.length){
+      renderQuiz();
+    }else{
+      document.getElementById('quizQuestion').textContent = `Resultado: ${score}/${quiz.length}`;
+      document.getElementById('answers').innerHTML = '';
+      feedback.textContent = score >= 3
+        ? 'Passagem aberta: já dominas a diferença entre migração, emigração e imigração.'
+        : 'Quase lá: a chave é pensar sempre no lado da fronteira.';
+      feedback.className = score >= 3 ? 'feedback correct' : 'feedback wrong';
+      document.getElementById('progress').textContent = 'Avança para o quadro-síntese.';
+    }
+  }, 1700);
+}
+
+document.getElementById('ideaInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') addIdea();
+});
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'ArrowRight') nextScreen();
+  if(e.key === 'ArrowLeft') prevScreen();
+});
+</script>
+</body>
+</html>
